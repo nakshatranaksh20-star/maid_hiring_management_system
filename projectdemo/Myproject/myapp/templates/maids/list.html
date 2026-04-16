@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Maids | DomesticStaff Pro{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="panel-header">
+            <div>
+                <span class="eyebrow">Maid Directory</span>
+                <h1>Browse, compare, and book maid profiles</h1>
+            </div>
+            {% if request.user.profile.role == 'admin' or request.user.is_superuser %}
+                <a href="{% url 'maid_create' %}" class="btn btn-primary">Add Maid</a>
+            {% endif %}
+        </div>
+        <form method="get" class="filter-bar">
+            <input type="text" name="search" value="{{ search }}" placeholder="Search by name or skills" class="form-control">
+            <select name="availability" class="form-control">
+                <option value="">All availability</option>
+                <option value="available" {% if availability == 'available' %}selected{% endif %}>Available</option>
+                <option value="unavailable" {% if availability == 'unavailable' %}selected{% endif %}>Unavailable</option>
+            </select>
+            <button type="submit" class="btn btn-secondary">Filter</button>
+        </form>
+        <div class="card-grid">
+            {% for maid in maids %}
+                <article class="card">
+                    <div class="card-top">
+                        <h3>{{ maid.name }}</h3>
+                        <span class="status {% if maid.availability %}status-accepted{% else %}status-rejected{% endif %}">
+                            {% if maid.availability %}Available{% else %}Unavailable{% endif %}
+                        </span>
+                    </div>
+                    <p>{{ maid.skills|truncatechars:110 }}</p>
+                    <div class="chip-row">
+                        <span class="chip">Age {{ maid.age }}</span>
+                        <span class="chip">{{ maid.experience }} yrs exp</span>
+                        <span class="chip">Rs. {{ maid.salary }}/hr</span>
+                    </div>
+                    <p class="card-meta">ID Proof: {{ maid.id_proof|default:'Not available' }}</p>
+                    <div class="card-actions">
+                        <a href="{% url 'maid_detail' maid.pk %}" class="text-link">View details</a>
+                        {% if can_book %}
+                            <a href="{% url 'maid_book' maid.pk %}" class="btn btn-primary">Request Booking</a>
+                        {% endif %}
+                    </div>
+                </article>
+            {% empty %}
+                <div class="empty-state">No maid profiles matched your filters.</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

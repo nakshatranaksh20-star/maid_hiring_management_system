@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Update Complaint | DomesticStaff Pro{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container narrow">
+        <div class="panel">
+            <h1>Update Complaint Status</h1>
+            <p><strong>Complaint:</strong> {{ complaint.message }}</p>
+            <form method="post" class="styled-form">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="status">Status</label>
+                    <select name="status" id="status" class="form-control">
+                        {% for value, label in status_choices %}
+                            <option value="{{ value }}" {% if complaint.status == value %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Update</button>
+                    <a href="{% url 'complaint_list' %}" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

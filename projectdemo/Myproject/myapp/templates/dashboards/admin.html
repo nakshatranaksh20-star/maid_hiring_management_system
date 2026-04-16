@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard | DomesticStaff Pro{% endblock %}
+{% block content %}
+<section class="page-hero dashboard admin-dashboard">
+    <div class="container">
+        <span class="eyebrow">Admin Dashboard</span>
+        <h1>Platform control center</h1>
+        <p>Monitor customers, maids, bookings, payments, and complaints from one management view.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card"><span>Total Maids</span><strong>{{ stats.total_maids }}</strong></div>
+            <div class="stat-card"><span>Active Bookings</span><strong>{{ stats.active_bookings }}</strong></div>
+            <div class="stat-card"><span>Total Customers</span><strong>{{ stats.total_customers }}</strong></div>
+            <div class="stat-card"><span>Paid Revenue</span><strong>Rs. {{ stats.paid_revenue }}</strong></div>
+        </div>
+
+        <div class="dashboard-actions">
+            <a href="{% url 'admin_panel' %}" class="action-panel">
+                <h3>Open Admin Panel</h3>
+                <p>Allot maids, review pending requests, and control the system workflow.</p>
+            </a>
+            <a href="{% url 'maid_create' %}" class="action-panel">
+                <h3>Add Maid</h3>
+                <p>Create and verify maid profiles with salary, availability, and ID proof.</p>
+            </a>
+            <a href="{% url 'profile_list' %}" class="action-panel">
+                <h3>Manage Profiles</h3>
+                <p>Review registered users and their assigned roles.</p>
+            </a>
+            <a href="{% url 'complaint_list' %}" class="action-panel">
+                <h3>Resolve Complaints</h3>
+                <p>Track service issues and update complaint status.</p>
+            </a>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Recent Bookings</h2>
+                    <a href="{% url 'booking_list' %}" class="text-link">View all</a>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Booking</th>
+                                <th>Customer</th>
+                                <th>Maid</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for booking in recent_bookings %}
+                                <tr>
+                                    <td>#{{ booking.id }}</td>
+                                    <td>{{ booking.user.username }}</td>
+                                    <td>{{ booking.maid.name }}</td>
+                                    <td><span class="status status-{{ booking.status }}">{{ booking.get_status_display }}</span></td>
+                                </tr>
+                            {% empty %}
+                                <tr><td colspan="4">No bookings available.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Recent Complaints</h2>
+                    <a href="{% url 'complaint_list' %}" class="text-link">Open queue</a>
+                </div>
+                <ul class="activity-list">
+                    {% for complaint in recent_complaints %}
+                        <li>
+                            <strong>{{ complaint.user.username }}</strong> reported <strong>{{ complaint.maid.name }}</strong><br>
+                            <span class="status status-{{ complaint.status }}">{{ complaint.get_status_display }}</span>
+                        </li>
+                    {% empty %}
+                        <li>No complaints found.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

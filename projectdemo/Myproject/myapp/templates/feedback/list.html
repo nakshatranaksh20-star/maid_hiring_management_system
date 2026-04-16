@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Feedback | DomesticStaff Pro{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="panel-header">
+            <div>
+                <span class="eyebrow">Feedback</span>
+                <h1>Customer ratings and comments</h1>
+            </div>
+        </div>
+        <div class="card-grid">
+            {% for item in feedback_items %}
+                <article class="card">
+                    <h3>{{ item.maid.name }}</h3>
+                    <p>{{ item.comment }}</p>
+                    <div class="chip-row">
+                        <span class="chip">Customer: {{ item.user.username }}</span>
+                        <span class="chip">Rating: {{ item.rating }}/5</span>
+                        <span class="chip">Booking: #{{ item.booking.id }}</span>
+                    </div>
+                </article>
+            {% empty %}
+                <div class="empty-state">No feedback records available.</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

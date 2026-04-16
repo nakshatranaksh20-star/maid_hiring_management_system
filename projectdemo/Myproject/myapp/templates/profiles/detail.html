@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Profile | DomesticStaff Pro{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container narrow">
+        <div class="panel">
+            <span class="eyebrow">Profile</span>
+            <h1>{{ profile.user.get_full_name|default:profile.user.username }}</h1>
+            <div class="detail-grid">
+                <div><strong>Username</strong><span>{{ profile.user.username }}</span></div>
+                <div><strong>Email</strong><span>{{ profile.user.email }}</span></div>
+                <div><strong>Role</strong><span>{{ profile.get_role_display }}</span></div>
+                <div><strong>Phone</strong><span>{{ profile.phone|default:'-' }}</span></div>
+                <div><strong>Address</strong><span>{{ profile.address|default:'-' }}</span></div>
+            </div>
+            <div class="form-actions">
+                {% if request.user == profile.user %}
+                    <a href="{% url 'my_profile_update' %}" class="btn btn-primary">Edit My Profile</a>
+                {% elif request.user.profile.role == 'admin' %}
+                    <a href="{% url 'profile_update' profile.pk %}" class="btn btn-primary">Edit Profile</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

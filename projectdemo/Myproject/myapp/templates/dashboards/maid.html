@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}Maid Dashboard | DomesticStaff Pro{% endblock %}
+{% block content %}
+<section class="page-hero dashboard maid-dashboard">
+    <div class="container">
+        <span class="eyebrow">Maid Dashboard</span>
+        <h1>Service overview for {{ maid_profile.name|default:request.user.username }}</h1>
+        <p>Monitor incoming requests, completed jobs, and customer feedback from one place.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card"><span>Total Jobs</span><strong>{{ stats.total_jobs }}</strong></div>
+            <div class="stat-card"><span>Pending Jobs</span><strong>{{ stats.pending_jobs }}</strong></div>
+            <div class="stat-card"><span>Completed Jobs</span><strong>{{ stats.completed_jobs }}</strong></div>
+            <div class="stat-card"><span>Average Rating</span><strong>{{ stats.average_rating }}</strong></div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Assigned Bookings</h2>
+                    <a href="{% url 'booking_list' %}" class="text-link">Manage</a>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Booking</th>
+                                <th>Customer</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for booking in recent_bookings %}
+                                <tr>
+                                    <td>#{{ booking.id }}</td>
+                                    <td>{{ booking.user.username }}</td>
+                                    <td>{{ booking.booking_date }}</td>
+                                    <td><span class="status status-{{ booking.status }}">{{ booking.get_status_display }}</span></td>
+                                </tr>
+                            {% empty %}
+                                <tr><td colspan="4">No assigned bookings yet.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Maid Profile Summary</h2>
+                {% if maid_profile %}
+                    <div class="detail-grid compact-grid">
+                        <div><strong>Skills</strong><span>{{ maid_profile.skills }}</span></div>
+                        <div><strong>Experience</strong><span>{{ maid_profile.experience }} years</span></div>
+                        <div><strong>Salary</strong><span>Rs. {{ maid_profile.salary }}/hr</span></div>
+                        <div><strong>Availability</strong><span>{% if maid_profile.availability %}Available{% else %}Unavailable{% endif %}</span></div>
+                    </div>
+                    <a href="{% url 'maid_update' maid_profile.pk %}" class="btn btn-primary">Update Profile</a>
+                {% else %}
+                    <p>Your maid profile is not linked yet. Ask the admin to complete it.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

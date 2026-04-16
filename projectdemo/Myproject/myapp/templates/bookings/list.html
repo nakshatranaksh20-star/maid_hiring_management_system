@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Bookings | DomesticStaff Pro{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="panel-header">
+            <div>
+                <span class="eyebrow">Bookings</span>
+                <h1>Manage service bookings</h1>
+            </div>
+            {% if role == 'user' %}
+                <a href="{% url 'maid_list' %}" class="btn btn-primary">Book a Maid</a>
+            {% endif %}
+        </div>
+        <div class="table-wrapper">
+            <table data-search-table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Customer</th>
+                        <th>Maid</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Duration</th>
+                        <th>Status</th>
+                        <th>Amount</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                        <tr>
+                            <td>#{{ booking.id }}</td>
+                            <td>{{ booking.user.username }}</td>
+                            <td>{% if booking.maid %}{{ booking.maid.name }}{% else %}<span class="status status-pending">Awaiting admin allotment</span>{% endif %}</td>
+                            <td>{{ booking.booking_date }}</td>
+                            <td>{{ booking.booking_time|default:'-' }}</td>
+                            <td>{{ booking.duration_hours }} hrs</td>
+                            <td><span class="status status-{{ booking.status }}">{{ booking.get_status_display }}</span></td>
+                            <td>Rs. {{ booking.total_amount }}</td>
+                            <td class="table-actions">
+                                {% if role == 'admin' %}
+                                    <a href="{% url 'booking_assign' booking.pk %}" class="text-link">Allot maid</a>
+                                    <a href="{% url 'booking_update_status' booking.pk %}" class="text-link">Update status</a>
+                                {% elif role == 'maid' %}
+                                    <a href="{% url 'booking_update_status' booking.pk %}" class="text-link">Update status</a>
+                                {% endif %}
+                                {% if role == 'user' %}
+                                    {% if booking.maid %}
+                                        <a href="{% url 'payment_create_for_booking' booking.pk %}" class="text-link">Pay</a>
+                                    {% endif %}
+                                    {% if booking.status == 'completed' and booking.maid %}
+                                        <a href="{% url 'feedback_create' booking.pk %}" class="text-link">Feedback</a>
+                                    {% endif %}
+                                    <a href="{% url 'booking_delete' booking.pk %}" class="text-link text-danger">Delete</a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="9">No bookings available.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

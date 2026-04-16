@@ -1,0 +1,40 @@
+from django.urls import path
+
+from . import views
+
+
+urlpatterns = [
+    path("", views.home, name="home"),
+    path("about/", views.about, name="about"),
+    path("services/", views.services, name="services"),
+    path("contact/", views.contact, name="contact"),
+    path("register/", views.register, name="register"),
+    path("login/", views.user_login, name="login"),
+    path("logout/", views.user_logout, name="logout"),
+    path("dashboard/", views.dashboard, name="dashboard"),
+    path("admin-panel/", views.admin_panel, name="admin_panel"),
+    path("profiles/", views.profile_list, name="profile_list"),
+    path("profiles/<int:pk>/", views.profile_detail, name="profile_detail"),
+    path("profiles/edit/", views.profile_update, name="my_profile_update"),
+    path("profiles/edit/<int:pk>/", views.profile_update, name="profile_update"),
+    path("maids/", views.maid_list, name="maid_list"),
+    path("maids/add/", views.maid_create, name="maid_create"),
+    path("maids/<int:pk>/", views.maid_detail, name="maid_detail"),
+    path("maids/<int:pk>/edit/", views.maid_update, name="maid_update"),
+    path("maids/<int:pk>/delete/", views.maid_delete, name="maid_delete"),
+    path("maids/<int:maid_id>/book/", views.booking_create, name="maid_book"),
+    path("bookings/", views.booking_list, name="booking_list"),
+    path("bookings/add/", views.booking_create, name="booking_create"),
+    path("bookings/<int:pk>/assign/", views.booking_assign, name="booking_assign"),
+    path("bookings/<int:pk>/status/", views.booking_update_status, name="booking_update_status"),
+    path("bookings/<int:pk>/delete/", views.booking_delete, name="booking_delete"),
+    path("payments/", views.payment_list, name="payment_list"),
+    path("payments/add/", views.payment_create, name="payment_create"),
+    path("payments/add/<int:booking_id>/", views.payment_create, name="payment_create_for_booking"),
+    path("payments/<int:pk>/delete/", views.payment_delete, name="payment_delete"),
+    path("feedback/", views.feedback_list, name="feedback_list"),
+    path("feedback/add/<int:booking_id>/", views.feedback_create, name="feedback_create"),
+    path("complaints/", views.complaint_list, name="complaint_list"),
+    path("complaints/add/", views.complaint_create, name="complaint_create"),
+    path("complaints/<int:pk>/status/", views.complaint_update_status, name="complaint_update_status"),
+]

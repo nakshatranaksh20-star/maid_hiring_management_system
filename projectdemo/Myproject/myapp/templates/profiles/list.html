@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Profiles | DomesticStaff Pro{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="panel-header">
+            <div>
+                <span class="eyebrow">Profiles</span>
+                <h1>System users and roles</h1>
+            </div>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Phone</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for profile in profiles %}
+                        <tr>
+                            <td>{{ profile.user.username }}</td>
+                            <td>{{ profile.user.get_full_name|default:'-' }}</td>
+                            <td>{{ profile.user.email }}</td>
+                            <td>{{ profile.get_role_display }}</td>
+                            <td>{{ profile.phone|default:'-' }}</td>
+                            <td><a href="{% url 'profile_detail' profile.pk %}" class="text-link">View</a></td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="6">No profiles available.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Book a Maid | DomesticStaff Pro{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="booking-layout">
+            <div class="panel">
+                <span class="eyebrow">Booking Form</span>
+                <h1>Create a booking request</h1>
+                <p>Choose the service date, time, and duration. The admin will review the request and allot a maid based on availability.</p>
+                <form method="post" class="styled-form">
+                    {% csrf_token %}
+                    {% for field in form %}
+                        <div class="form-group">
+                            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                            {% for error in field.errors %}<small class="error-text">{{ error }}</small>{% endfor %}
+                        </div>
+                    {% endfor %}
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Submit Booking</button>
+                        <a href="{% url 'maid_list' %}" class="btn btn-secondary">Back to Maids</a>
+                    </div>
+                </form>
+            </div>
+
+            <div class="panel booking-side-panel">
+                {% if selected_maid %}
+                    <span class="eyebrow">Preferred Maid</span>
+                    <h2>{{ selected_maid.name }}</h2>
+                    <p>This maid was selected from the directory. The admin will review availability and complete the final allotment.</p>
+                    <div class="detail-grid compact-grid">
+                        <div><strong>Experience</strong><span>{{ selected_maid.experience }} years</span></div>
+                        <div><strong>Rate</strong><span>Rs. {{ selected_maid.salary }}/hr</span></div>
+                        <div><strong>Availability</strong><span>{% if selected_maid.availability %}Available{% else %}Unavailable{% endif %}</span></div>
+                        <div><strong>Rating</strong><span>{{ selected_maid.average_rating }}</span></div>
+                    </div>
+                {% else %}
+                    <span class="eyebrow">Booking Help</span>
+                    <h2>How booking works</h2>
+                    <ul class="activity-list">
+                        <li>Choose booking date, booking time, and duration.</li>
+                        <li>Submit the booking request.</li>
+                        <li>Admin allots a verified maid.</li>
+                        <li>Proceed to payment after allotment.</li>
+                    </ul>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

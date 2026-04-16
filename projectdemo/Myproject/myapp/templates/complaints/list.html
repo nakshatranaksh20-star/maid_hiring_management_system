@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Complaints | DomesticStaff Pro{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="panel-header">
+            <div>
+                <span class="eyebrow">Complaints</span>
+                <h1>Service issues and resolution tracking</h1>
+            </div>
+            {% if request.user.profile.role == 'user' %}
+                <a href="{% url 'complaint_create' %}" class="btn btn-primary">Raise Complaint</a>
+            {% endif %}
+        </div>
+        <div class="card-grid">
+            {% for complaint in complaints %}
+                <article class="card">
+                    <div class="card-top">
+                        <h3>{{ complaint.maid.name }}</h3>
+                        <span class="status status-{{ complaint.status }}">{{ complaint.get_status_display }}</span>
+                    </div>
+                    <p>{{ complaint.message }}</p>
+                    <div class="chip-row">
+                        <span class="chip">Customer: {{ complaint.user.username }}</span>
+                        <span class="chip">Date: {{ complaint.created_at|date:"Y-m-d" }}</span>
+                    </div>
+                    {% if request.user.profile.role == 'admin' %}
+                        <a href="{% url 'complaint_update_status' complaint.pk %}" class="text-link">Update status</a>
+                    {% endif %}
+                </article>
+            {% empty %}
+                <div class="empty-state">No complaints found.</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

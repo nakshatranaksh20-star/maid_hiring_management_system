@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}{{ maid.name }} | DomesticStaff Pro{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="detail-layout">
+            <div class="panel">
+                <span class="eyebrow">Maid Profile</span>
+                <h1>{{ maid.name }}</h1>
+                <p>{{ maid.skills }}</p>
+                <div class="detail-grid">
+                    <div><strong>Age</strong><span>{{ maid.age }}</span></div>
+                    <div><strong>Gender</strong><span>{{ maid.gender }}</span></div>
+                    <div><strong>Experience</strong><span>{{ maid.experience }} years</span></div>
+                    <div><strong>ID Proof</strong><span>{{ maid.id_proof|default:'Not uploaded' }}</span></div>
+                    <div><strong>Contact</strong><span>{{ maid.contact }}</span></div>
+                    <div><strong>Salary</strong><span>Rs. {{ maid.salary }}/hour</span></div>
+                    <div><strong>Average Rating</strong><span>{{ maid.average_rating }}</span></div>
+                    <div><strong>Availability</strong><span>{% if maid.availability %}Available{% else %}Unavailable{% endif %}</span></div>
+                    <div><strong>Verified</strong><span>{% if maid.verified %}Yes{% else %}No{% endif %}</span></div>
+                </div>
+                <div class="form-actions">
+                    {% if can_book %}
+                        <a href="{% url 'maid_book' maid.pk %}" class="btn btn-primary">Request Booking</a>
+                    {% endif %}
+                    {% if request.user.profile.role == 'admin' or maid.user == request.user %}
+                        <a href="{% url 'maid_update' maid.pk %}" class="btn btn-secondary">Edit</a>
+                    {% endif %}
+                    {% if request.user.profile.role == 'admin' %}
+                        <a href="{% url 'maid_delete' maid.pk %}" class="btn btn-danger">Delete</a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="panel">
+                <h2>Recent Feedback</h2>
+                <ul class="activity-list">
+                    {% for item in maid.feedback_items.all|slice:":5" %}
+                        <li><strong>{{ item.user.username }}</strong> rated {{ item.rating }}/5 <br>{{ item.comment }}</li>
+                    {% empty %}
+                        <li>No feedback has been submitted yet.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

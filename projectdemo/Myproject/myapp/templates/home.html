@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}DomesticStaff Pro | Domestic Staffing Management Platform{% endblock %}
+{% block content %}
+<section class="hero hero-home">
+    <div class="container hero-grid hero-grid-pro">
+        <div class="hero-copy">
+            <span class="eyebrow">Domestic Staffing Management Platform</span>
+            <h1>Manage domestic service requests, maid allotment, and customer operations with clarity.</h1>
+            <p class="lead">DomesticStaff Pro is a professional web platform for structured maid hiring, admin-controlled allotment, payment tracking, complaint resolution, and role-based operational dashboards.</p>
+            <div class="hero-actions">
+                {% if request.user.is_authenticated %}
+                    <a href="{% url 'maid_list' %}" class="btn btn-primary">Explore Maids</a>
+                    <a href="{% url 'dashboard' %}" class="btn btn-secondary">Open Dashboard</a>
+                {% else %}
+                    <a href="{% url 'register' %}" class="btn btn-primary">Create Account</a>
+                    <a href="{% url 'login' %}" class="btn btn-secondary">Login</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="hero-photo-frame">
+                <img src="https://images.pexels.com/photos/6197121/pexels-photo-6197121.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=760" alt="Professional domestic cleaning staff working in a modern home" class="hero-image hero-photo">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container split-story">
+        <div class="story-panel">
+            <span class="eyebrow">Operational Workflow</span>
+            <h2>Built around controlled service allocation and transparent tracking</h2>
+            <p>DomesticStaff Pro is designed to organize service requests, allot maids through admin control, and maintain a clear operational flow for booking, payment, and service monitoring.</p>
+        </div>
+        <div class="story-visual panel">
+            <img src="https://images.pexels.com/photos/4107128/pexels-photo-4107128.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=620" alt="Professional mirror cleaning service" class="story-image story-photo single-story-photo">
+        </div>
+    </div>
+</section>
+
+<section class="section section-soft">
+    <div class="container">
+        <div class="section-heading">
+            <span class="eyebrow">Core Capabilities</span>
+            <h2>Designed for dependable domestic service administration</h2>
+        </div>
+        <div class="feature-grid feature-grid-rich">
+            <article class="feature-card feature-card-rich">
+                <h3>Verified Maid Profiles</h3>
+                <p>Maintain structured staff records with experience, skills, ID proof, salary expectations, and availability.</p>
+            </article>
+            <article class="feature-card feature-card-rich">
+                <h3>Admin-Controlled Allotment</h3>
+                <p>Every request moves through an admin-controlled allotment process for better operational discipline.</p>
+            </article>
+            <article class="feature-card feature-card-rich">
+                <h3>Transparent Payments</h3>
+                <p>Every payment is connected to its booking with amount, transaction ID, and current payment status.</p>
+            </article>
+            <article class="feature-card feature-card-rich">
+                <h3>Feedback & Complaint Tracking</h3>
+                <p>Monitor service quality through structured ratings and track complaint resolution through status updates.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-heading">
+            <span class="eyebrow">Featured Professionals</span>
+            <h2>Available staff profiles currently listed in the platform</h2>
+        </div>
+        <div class="card-grid">
+            {% for maid in featured_maids %}
+                <article class="card card-professional card-pro">
+                    <div class="card-top">
+                        <h3>{{ maid.name }}</h3>
+                        <span class="status {% if maid.availability %}status-accepted{% else %}status-rejected{% endif %}">
+                            {% if maid.availability %}Available{% else %}Unavailable{% endif %}
+                        </span>
+                    </div>
+                    <p>{{ maid.skills|truncatechars:100 }}</p>
+                    <div class="chip-row">
+                        <span class="chip">{{ maid.experience }} years experience</span>
+                        <span class="chip">Rating {{ maid.average_rating }}</span>
+                        <span class="chip">Rs. {{ maid.salary }}/hr</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="{% url 'maid_detail' maid.pk %}" class="text-link">View profile</a>
+                        {% if request.user.is_authenticated and request.user.profile.role == 'user' %}
+                            <a href="{% url 'maid_book' maid.pk %}" class="btn btn-primary">Request Booking</a>
+                        {% endif %}
+                    </div>
+                </article>
+            {% empty %}
+                <div class="empty-state">No verified maid profiles are available yet.</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

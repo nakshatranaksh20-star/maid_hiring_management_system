@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block title %}Customer Dashboard | DomesticStaff Pro{% endblock %}
+{% block content %}
+<section class="page-hero dashboard customer-dashboard">
+    <div class="container">
+        <span class="eyebrow">Customer Dashboard</span>
+        <h1>Welcome back, {{ request.user.get_full_name|default:request.user.username }}</h1>
+        <p>From here you can raise booking requests, track admin allotment, manage payments, submit feedback, and follow complaint updates.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card"><span>My Bookings</span><strong>{{ stats.my_bookings }}</strong></div>
+            <div class="stat-card"><span>Pending Payments</span><strong>{{ stats.pending_payments }}</strong></div>
+            <div class="stat-card"><span>Completed Services</span><strong>{{ stats.completed_services }}</strong></div>
+            <div class="stat-card"><span>Complaints</span><strong>{{ stats.complaints }}</strong></div>
+        </div>
+
+        <div class="dashboard-actions">
+            <a href="{% url 'maid_list' %}" class="action-panel">
+                <h3>Browse Maids</h3>
+                <p>Explore available maid profiles before sending your booking request.</p>
+            </a>
+            <a href="{% url 'booking_list' %}" class="action-panel">
+                <h3>Track Requests</h3>
+                <p>See whether admin has allotted a maid and updated the booking status.</p>
+            </a>
+            <a href="{% url 'complaint_create' %}" class="action-panel">
+                <h3>Raise Complaint</h3>
+                <p>Report issues quickly and let the admin resolve them.</p>
+            </a>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Recent Bookings</h2>
+                    <a href="{% url 'booking_list' %}" class="text-link">See all</a>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Booking</th>
+                                <th>Maid</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for booking in recent_bookings %}
+                                <tr>
+                                    <td>#{{ booking.id }}</td>
+                                    <td>{{ booking.maid.name }}</td>
+                                    <td>{{ booking.booking_date }}</td>
+                                    <td><span class="status status-{{ booking.status }}">{{ booking.get_status_display }}</span></td>
+                                </tr>
+                            {% empty %}
+                                <tr><td colspan="4">You have not placed any bookings yet.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Need help fast?</h2>
+                <p>Start by browsing verified maids, then use the booking flow to choose date, time, and duration.</p>
+                <ul class="activity-list">
+                    <li>1. Open the maid directory</li>
+                    <li>2. Submit a booking request with date and time</li>
+                    <li>3. Admin allots the maid</li>
+                    <li>4. Complete payment after allotment</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
